@@ -1,4 +1,4 @@
-# Introduction to Controlled Languages# 
+# Introduction to Controlled Languages 
 
 A Controlled Language (CL) is a set of rules for grammar, sentence length, and vocabulary. The rules define words and grammar as allowed or not allowed. This enforces consistency on all your documentation and conforms to, or builds, an industry standard for your products.
 
@@ -260,6 +260,37 @@ if __name__ == "__main__":
         # If the file exists, process it
         process_word_list_file(word_file_path)
 ```
+> Script created by Gemini, Google AI. Tested in this project.
+
+## Optional: Get Context
+The main principle of a controlled language is that every word is used with one definition and one part of speech (PoS). The PoS of the word in the Dictionary is important and must exist.
+
+The technical writer will:
+
+- Use a search-all feature in Adobe PDF or in a feature-rich text editor, to get all instances of each word, with context.
+
+- Review all the uses of each word in the aggregated sample, to analyze which PoS is most used, which best fits the style guide, and which is least ambiguous.
+
+You can save the time of each lookup with a script that gets the context results for the technical writer. This code gets the context of each word: 5 words before the word and 5 after. You can change the number of words when you run the script.
+
+1. Save the words, the [0] item in each line of the CSV or the first column of the Dictionary file, as a file.
+
+2. Save the code below as a Python file (we used wordContext.py). 
+
+3. Run the Python script:
+
+`python wordContext.py > words.csv aggregate.txt Context.txt 5`
+
+Where
+
+- **wordContext.py** = this Python code
+- **words.csv** = file created in step 1 that holds the words
+- **aggregate.txt** = aggregated text file of samples
+- **Context.txt** = output file to send to the technical writer
+- **5** = number of words before and after the word in focus
+
+4. Send the output file to the technical writer.
+
 > Script created by Gemini, Google AI. Tested in this project.
 
 # Create the Dictionary File
