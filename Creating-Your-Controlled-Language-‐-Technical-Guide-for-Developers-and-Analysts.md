@@ -273,6 +273,7 @@ The technical writer will:
 
 You can save the time of each lookup with a script that gets the context results for the technical writer. This code gets the context of each word: 5 words before the word and 5 after. You can change the number of words when you run the script.
 
+### To get context for analysis:
 1. Save the words, the [0] item in each line of the CSV or the first column of the Dictionary file, as a file.
 
 2. Save the code below as a Python file (we used wordContext.py). 
@@ -290,6 +291,9 @@ Where
 - **5** = number of words before and after the word in focus
 
 4. Send the output file to the technical writer.
+
+### wordContext.py
+
 ```python
 import re
 
