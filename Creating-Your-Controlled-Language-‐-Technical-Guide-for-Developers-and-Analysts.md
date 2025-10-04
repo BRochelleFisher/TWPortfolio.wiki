@@ -32,3 +32,16 @@ This is the last step for a developer who will not work on the Dictionary. Up to
 7. Create grammar and content rules. This project will start with ASD-STE 100 rules and then customize them.
 
 Out of scope: Test the content for CL conformance. Select an AI tool (we like writer.com) or create a Python script.
+
+# Collecting Samples
+This is the cloudiest part for a sample project because we do not want to infringe on copyright laws. We will not use the content as-is, available for consumer use. We will use it only to get the vocabulary for our CL. When you create your CL, use your organization's documentation.
+
+## Sources:
+
+- Rubicon Communications LLC. (Apr 25, 2025) netgate© Security Gateway Manual: Amazon AWS. © Copyright 2025 Rubicon Communications LLC. https://docs.netgate.com/manuals/pfsense/en/latest/aws-vpn-appliance-security-gateway-manual.pdf
+
+- OpenCTI. (2025) OpenCTI User Guide: Manual Creations. © 2025 Filigran. All rights reserved. https://docs.opencti.io/latest/usage/manual-creation/
+
+- MISP. (2024) MISP User Guide: A Threat Sharing Platform. GPL and CC-BY-SA 4.0 international.
+
+You can collect your samples or complete content as PDF, DOC, DOCX, HTML, or text. Aggregate all the samples to one file. Convert the file to plain text. Keep this file. You will use it as input for the Python script and as the main source for word analysis.
