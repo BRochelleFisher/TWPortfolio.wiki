@@ -10,7 +10,4 @@ This is a personal project of Rochelle Fisher, August 2025. The goal is to make 
 
 If you use part, parts, or all of this project for personal use, for profit, or for an organization (non-profit or for-profit), please include a reference to this project or its documentation.
 
-**Reference Example:** 'Rochelle Fisher, Sample Cyber Security CL, version 1.0, August 2025'
-
-
-Rochelle Fisher, Sample Cyber Security CL, version 1.0, August 2025.
+**Reference Example:** `Rochelle Fisher, Sample Cyber Security CL, version 1.0, August 2025`
