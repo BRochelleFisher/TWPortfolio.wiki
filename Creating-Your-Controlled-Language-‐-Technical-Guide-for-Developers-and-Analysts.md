@@ -471,7 +471,8 @@ We have words that are industry standard for software technical writing: __intro
 
     c. Set the British _organisation_ and _organisations_ as not allowed (`F` in Allowed).
 
-    d. In the allowed words, set the definition: `nonspecific body of people with a purpose`. We will use _organization_ for a company, nonprofit org, military base, and all similar bodies.
+    d. In the allowed words, set the definition: `nonspecific body of people with a purpose`.
+       We will use _organization_ for a company, nonprofit org, military base, and all similar bodies.
 
     e. In ALT1 for _organisation_ and _organisations_, enter _organization_ and _organizations_.
 
