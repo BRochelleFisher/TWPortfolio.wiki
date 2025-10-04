@@ -21,7 +21,7 @@ These are the procedures in this project:
 
 4. Optional:  Run Python scripts to get default definitions and word context.
 
-5. From the Python output, create the Dictionary file.
+5. Create the Dictionary file from the output of the scripts.
 
 This is the last step for a developer who will not work on the Dictionary. Up to this point, you do the steps one time. If you repeat a step, all work done so far on the Dictionary by technical writers or linguistic analysts will be lost.
 
@@ -51,10 +51,7 @@ This is the cloudiest part for a sample project because we do not want to infrin
 You can collect your samples or complete content as PDF, DOC, DOCX, HTML, or text. Aggregate all the samples to one file. Convert the file to plain text. Keep this file. You will use it as input for the Python script and as the main source for word analysis.
 
 # Creating CSV File of Words and Frequency
-To create the dictionary, we start with the unique words used in the aggregated text and how many times each word is used (frequency).
-
-## Create and Run the Word Counter Python Script
-This Python script will give us a file formatted for easy import to a spreadsheet.
+To create the dictionary, we start with the unique words used in the aggregated text and how many times each word is used (frequency). We get this data from the word_counter.py Python script. This will give us a file formatted for easy import to a spreadsheet.
 
 **Prerequisites**: Python
 
@@ -108,7 +105,164 @@ if __name__ == "__main__":
 ```
 > Note on Code Source: This code started with the Python script in Alchemy of Tomes [Fisher (2020)], which does not work in the latest Python versions. We used Gemini (Google AI) to update this script.
 
-## Create the Dictionary File
+## Optional: Add Default Definitions
+The main principle of a controlled language is that every word is used with one definition and one part of speech. The definition of the word in the Dictionary is important and must exist. The technical writer could create the definition for each word as they get to it. That requires some time in dictionary.com or similar sites to add definitions for basic words. The technical writer must work out the best definition of words specific to cybersecurity (or your product), but if you add default definitions when you create the dictionary file, it can save the writer a lot of time.
+
+This code gets definitions of the words in the dictionary from the Free Dictionary API. 
+### To add default definitions to the word list:
+1. Save this code as a Python file (we used getDefs.py) and run it. 
+2. Open the results in a Google Sheet. 
+3. Replace the empty Definition column with the results. 
+4. Format the cells to show the writer that these definitions must be reviewed. For example, make the background of the cell light red. The writer will change the color when they update the definition for cybersecurity.
+
+> Note: if the word is not in the free dictionary, the definition is empty. This is acceptable for the first run-through. The technical writer will add the missing definition.
+
+### getDefs.py
+```python
+import requests
+import json
+import time
+import os
+
+def get_definition_from_free_dictionary_api(word):
+    """
+    Fetches the definition of a word from the Free Dictionary API.
+    Returns a cleaned, single-line definition or an error/not-found message.
+    """
+    url = f"https://api.dictionaryapi.dev/api/v2/entries/en/{word}"
+
+    try:
+        response = requests.get(url)
+        response.raise_for_status()  
+        # Raise an exception for HTTP errors (404 for not found)
+
+        data = response.json()
+
+        if isinstance(data, list) and data:
+            # Prioritize a concise definition
+            definitions_list = []
+            if 'meanings' in data[0]:
+                for meaning in data[0]['meanings']:
+                    if 'definitions' in meaning:
+                        for definition_obj in meaning['definitions']:
+                            definition_text = \ 
+                            definition_obj.get('definition')
+                            if definition_text:
+                                definitions_list.append \
+                                (definition_text.replace \
+                                ('\n', ' ').strip()) 
+                                # Remove newlines in definition
+
+                if definitions_list:
+                    # Join the first few distinct definitions if available
+                    # Take unique definitions to avoid repetition
+                    unique_defs = []
+                    for d in definitions_list:
+                        if d not in unique_defs:
+                            unique_defs.append(d)
+                        if len(unique_defs) >= 2: 
+                        # Get up to 2 concise definitions
+                            break
+                    return "; ".join(unique_defs)
+            return "No concise definition found."
+
+        elif isinstance(data, dict) and data.get('title') \
+        == 'No Definitions Found':
+            return "No definition found for this word."
+        else:
+            return f"API returned unexpected data for \ 
+            '{word}'."
+
+    except requests.exceptions.RequestException as e:
+        return f"Error: {e}"
+    except json.JSONDecodeError:
+        return f"Error: Invalid JSON response."
+    except Exception as e:
+        return f"An unexpected error occurred: {e}"
+
+def process_word_list_file(filepath):
+    """
+    Reads words from the file, fetches definitions, and writes them back
+    to the same file with a comma delimiter.
+    """
+    temp_lines = []
+    processed_count = 0
+
+    try:
+        # Read the existing content first
+        with open(filepath, 'r', encoding='utf-8') as f:
+            for line in f:
+                original_line = line.strip()
+                word = original_line.split(',')[0].strip() 
+                # Get the word before the first comma
+
+                if not word: # Skip empty lines
+                    temp_lines.append(original_line) 
+                    # Keep empty lines as they are
+                    continue
+                """
+                Check if the line already contains a definition 
+                (has a comma)
+                """
+                if ',' in original_line:
+                 """
+                 Assuming comma exists: it is already processed,
+                 or we want to re-process it.
+                 If you want to skip already defined words, 
+                 add a check here.
+                 """
+                    pass
+
+                print(f"Processing '{word}'...")
+                definition = get_definition_from_free_dictionary_api(word)
+
+                # Combine word and definition with a comma
+                new_line = f"{word},{definition}"
+                temp_lines.append(new_line)
+                processed_count += 1
+                time.sleep(0.5) # Be polite to the API
+
+        # Write all processed lines back to the same file
+        with open(filepath, 'w', encoding='utf-8') as f:
+            for line in temp_lines:
+                f.write(line + '\n') # Add newline back for each line
+
+        print(f"\nSuccessfully processed {processed_count} \ 
+         words and updated '{filepath}'.")
+
+    except FileNotFoundError:
+        print(f"Error: The file '{filepath}' was not found.")
+    except Exception as e:
+        print(f"An error occurred during file processing: {e}")
+
+if __name__ == "__main__":
+    # Define the name of your word list file
+    word_list_filename = "UWords.txt"
+
+    # Construct the full path to the words file
+    script_dir = os.path.dirname(__file__)
+    word_file_path = os.path.join(script_dir, word_list_filename)
+
+    # File exists? If not, create it with example words
+    if not os.path.exists(word_file_path):
+        print(f"'{word_list_filename}' not found. \ 
+         Creating it with example words.")
+        with open(word_file_path, 'w', encoding='utf-8') as f:
+            f.write("apple\n")
+            f.write("run\n")
+            f.write("beautiful\n")
+            f.write("galaxy\n")
+            f.write("nonexistentword123\n")
+            f.write("serendipity\n")
+            f.write("ubiquitous\n")
+        print("Example words added. Run again to fetch definitions.")
+    else:
+        # If the file exists, process it
+        process_word_list_file(word_file_path)
+```
+> Script created by Gemini, Google AI. Tested in this project.
+
+# Create the Dictionary File
 With three small samples of cybersecurity documentation from different organizations, the Python script gave us 4755 unique words. Your sample will be much larger. Your goal is to create a cybersecurity dictionary of approximately 1,000 words. This does not include product names or company-specific words.
 
 **Prerequisites**: Ouptut file returned by word_counter.py.
