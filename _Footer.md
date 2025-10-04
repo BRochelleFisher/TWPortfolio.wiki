@@ -1,0 +1,1 @@
+Copyright© 2025 Rochelle Fisher. rochelle.fisher@gmail.com All Rights Reserved. Original work for private use. Content from collected samples belongs to their respective copyright owners.
