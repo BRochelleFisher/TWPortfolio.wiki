@@ -1,1 +1,0 @@
-The GitHub project shows my work on creating a controlled language dictionary for cybersecurity. This wiki shows the documentation for this project and more.
