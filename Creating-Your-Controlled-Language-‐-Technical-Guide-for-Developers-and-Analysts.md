@@ -15,9 +15,7 @@ If you use part, parts, or all of this project for personal use, for profit, or 
 # Workflow
 These are the procedures in this project:
 
-1. **Collect samples.** You will create a CL from your documentation. This project creates a CL for cybersecurity from online, GPL, or unlicensed content.
-
-2. Aggregate the samples to one text file.
+1. Collect samples and aggregate the textual content into one text file. You will create a CL from your documentation. This project creates a CL for cybersecurity from online, GPL, or unlicensed content.
 
 3. Get a CSV file of each word and its frequency of use:  run a Python script on the text file.
 
@@ -45,3 +43,23 @@ This is the cloudiest part for a sample project because we do not want to infrin
 - MISP. (2024) MISP User Guide: A Threat Sharing Platform. GPL and CC-BY-SA 4.0 international.
 
 You can collect your samples or complete content as PDF, DOC, DOCX, HTML, or text. Aggregate all the samples to one file. Convert the file to plain text. Keep this file. You will use it as input for the Python script and as the main source for word analysis.
+
+# Creating CSV File of Words and Frequency
+To create the dictionary, we start with the unique words used in the aggregated text and how many times each word is used (frequency).
+
+## Create and Run the Word Counter Python Script
+This Python script will give us a file formatted for easy import to a spreadsheet.
+
+### To create and run the Python script word_counter.py:
+
+1. Save your aggregated sample as sampleAgg.txt.
+
+2. Copy this script to a text editor.
+
+3. In the same folder as sampleAgg.txt, save the file as word_counter.py.
+
+4. Run the Python script:
+
+`python word_counter.py > dictionary.csv`
+
+### word_counter.py
