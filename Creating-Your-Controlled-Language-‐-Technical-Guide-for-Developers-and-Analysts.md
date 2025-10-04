@@ -437,7 +437,7 @@ The first words that you set up in your dictionary will be the easiest and will 
 
 In our example, one of the product or company names is the word with the highest frequency. This should be your most-used word too.
 
-** The Most Used Word**
+**The Most Used Word**
 
 | Word | PoS | Definition | Allowed? | Audience |
 | --- | --- | --- | --- | --- |
@@ -447,7 +447,7 @@ In the top words, we have many that are clearly to be allowed: _this that will w
 
 In our style guide, we set a rule that we do not use minimalist rules. If _that_ helps make a sentence easier to understand, we use it.
 
-** More Most Used Words**
+**Most Used Words**
 
 | Word | Count | PoS | Definition | Allowed? | Audience |
 | --- | --- | --- | --- | --- | --- |
@@ -462,11 +462,7 @@ We have words that are industry standard for software technical writing: __intro
 
  - We set the PoS and Definition for our words. We set Allowed to `T` and Audience to `all`.
     
- - Notice that _attribute_ and _attributes_ are two items.
-    
-We restrict the values of the Word and ALT columns to one word or phrase, to prepare for a checker tool that might be a simple Python script. This is different from the way ASD-STE is written, but if you begin with this restriction, it will be easier later.
-    
-If you know that you will use a specific AI-driven tool, such as writer.com or jasper.ai, change the dictionary headers and values to work with the acquired tool.
+ - Notice that _attribute_ and _attributes_ are two items. We restrict the values of the Word and ALT columns to one word or phrase, to prepare for a checker tool that might be a simple Python script. This is different from the way ASD-STE is written, but if you begin with this restriction, it will be easier later. If you know that you will use a specific AI-driven tool, such as writer.com or jasper.ai, change the dictionary headers and values to work with the acquired tool.
     
 - See _organisation_. We know we need this word, but this spelling is British. We know our rules will tell us to use American spelling. In this case, we will make a decision for our dictionary without analysis, or to put it more accurately, despite analysis. The spelling of _organisation_ is the most commonly used form, but we will not use it. We will use the American spelling.
     
@@ -482,4 +478,4 @@ If you know that you will use a specific AI-driven tool, such as writer.com or j
 > When we sorted by Word to see all the issues of _organi\*_, we saw _organizational_, with a COUNT of `1`. Why not add _organizational_ on the fly? Answer: It is used only one time. We will analyze the text and find a more common rewrite in that one sentence. Or maybe that one instance is for _Organizational Unit (OU)_ in Active Directory. If so, we will make that phrase a "word".
     
 
-NEXT: When you are done with the most used words that you want to complete now (best practice: stop after an hour), sort the range by Count. We will analyze the words that are most likely to be NOT allowed: words used only one time. After that, go through the words in the order that best works for you.
+**NEXT**: When you are done with the most used words that you want to complete now (best practice: stop after an hour), sort the range by Count. We will analyze the words that are most likely to be NOT allowed: words used only one time. After that, go through the words in the order that best works for you.
