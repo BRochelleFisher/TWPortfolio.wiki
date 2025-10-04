@@ -467,7 +467,7 @@ We have words that are industry standard for software technical writing: __intro
 - See _organisation_. We know we need this word, but this spelling is British. We know our rules will tell us to use American spelling. In this case, we will make a decision for our dictionary without analysis, or to put it more accurately, despite analysis. The spelling of _organisation_ is the most commonly used form, but we will not use it. We will use the American spelling.
     
     a. Sort the complete range of the dictionary alphabetically by _Word_.
-    b. Set _organization_ and _organizations_ as allowed (`T` in Allowed).        
+    b. Set _organization_ and _organizations_ as allowed (`T` in Allowed).
     c. Set the British _organisation_ and _organisations_ as not allowed (`F` in Allowed).
     d. In the allowed words, set the definition: `nonspecific body of people with a purpose`. We will use _organization_ for a company, nonprofit org, military base, and all similar bodies.
     e. In ALT1 for _organisation_ and _organisations_, enter _organization_ and _organizations_.
