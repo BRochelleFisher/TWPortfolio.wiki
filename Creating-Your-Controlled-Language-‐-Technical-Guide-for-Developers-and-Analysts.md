@@ -465,12 +465,16 @@ We have words that are industry standard for software technical writing: __intro
  - Notice that _attribute_ and _attributes_ are two items. We restrict the values of the Word and ALT columns to one word or phrase, to prepare for a checker tool that might be a simple Python script. This is different from the way ASD-STE is written, but if you begin with this restriction, it will be easier later. If you know that you will use a specific AI-driven tool, such as writer.com or jasper.ai, change the dictionary headers and values to work with the acquired tool.
     
 - See _organisation_. We know we need this word, but this spelling is British. We know our rules will tell us to use American spelling. In this case, we will make a decision for our dictionary without analysis, or to put it more accurately, despite analysis. The spelling of _organisation_ is the most commonly used form, but we will not use it. We will use the American spelling.
-    
     a. Sort the complete range of the dictionary alphabetically by _Word_.
+
     b. Set _organization_ and _organizations_ as allowed (`T` in Allowed).
+
     c. Set the British _organisation_ and _organisations_ as not allowed (`F` in Allowed).
+
     d. In the allowed words, set the definition: `nonspecific body of people with a purpose`. We will use _organization_ for a company, nonprofit org, military base, and all similar bodies.
+
     e. In ALT1 for _organisation_ and _organisations_, enter _organization_ and _organizations_.
+
 > When we sorted by Word to see all the issues of _organi\*_, we saw _organizational_, with a COUNT of `1`. Why not add _organizational_ on the fly? Answer: It is used only one time. We will analyze the text and find a more common rewrite in that one sentence. Or maybe that one instance is for _Organizational Unit (OU)_ in Active Directory. If so, we will make that phrase a "word".
     
 
