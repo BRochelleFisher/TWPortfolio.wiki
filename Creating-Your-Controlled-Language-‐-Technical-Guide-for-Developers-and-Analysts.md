@@ -40,7 +40,7 @@ This is the cloudiest part for a sample project because we do not want to infrin
 
 **Effort**: 20 minutes to 2 hours (depends on size and number of files)
 
-## Sources in this Project:
+## Sources in this Project
 
 - Rubicon Communications LLC. (Apr 25, 2025) netgate© Security Gateway Manual: Amazon AWS. © Copyright 2025 Rubicon Communications LLC. https://docs.netgate.com/manuals/pfsense/en/latest/aws-vpn-appliance-security-gateway-manual.pdf
 
@@ -105,10 +105,42 @@ if __name__ == "__main__":
 ```
 > Note on Code Source: This code started with the Python script in Alchemy of Tomes [Fisher (2020)], which does not work in the latest Python versions. We used Gemini (Google AI) to update this script.
 
+# Create the Dictionary File
+With three small samples of cybersecurity documentation from different organizations, the Python script gave us 4755 unique words. Your sample will be much larger. Your goal is to create a cybersecurity dictionary of approximately 1,000 words. This does not include product names or company-specific words.
+
+**Prerequisites**: Ouptut file returned by word_counter.py.
+
+**Effort**: 10 minutes.
+
+### To create the dictionary file:
+
+1. Import the output file to a spreadsheet. 
+- We will use Google Sheets. You can use Microsoft Excel or your choice of spreadsheet or database application.
+- Our Python script uses a pipe ( | ) as a delimiter between the word and its frequency of use. When you import the file, set the pipe as the delimiter.
+
+2. Set the column headers.
+- If you know that you will use a specific AI-driven tool, such as writer.com or jasper.ai, change the dictionary headers and values to work with the acquired tool.
+
+- If you do not have a checker tool yet, change row 1 to these headers: Word, Count, Part of Speech, Definition, Good Example, Bad Example, Allowed?, Audience, Alt1, Alt2.
+
+- If there are rows between the header row and the first word, delete them.
+
+3. In a separate tab, enter your audience personas in one column. Make sure `all` is in this list.
+
+4. In the main tab, Audience column, set data validation to select the persona from the list.
+
 ## Optional: Add Default Definitions
 The main principle of a controlled language is that every word is used with one definition and one part of speech. The definition of the word in the Dictionary is important and must exist. The technical writer could create the definition for each word as they get to it. That requires some time in dictionary.com or similar sites to add definitions for basic words. The technical writer must work out the best definition of words specific to cybersecurity (or your product), but if you add default definitions when you create the dictionary file, it can save the writer a lot of time.
 
-This code gets definitions of the words in the dictionary from the Free Dictionary API. 
+This code gets definitions of the words in the dictionary from the Free Dictionary API.
+
+**Prerequisites**: 
+- Python
+- Dictionary file
+
+**Effort**: 30 minutes
+
+ 
 ### To add default definitions to the word list:
 1. Save this code as a Python file (we used getDefs.py) and run it. 
 2. Open the results in a Google Sheet. 
@@ -273,6 +305,12 @@ The technical writer will:
 
 You can save the time of each lookup with a script that gets the context results for the technical writer. This code gets the context of each word: 5 words before the word and 5 after. You can change the number of words when you run the script.
 
+**Prerequisites**: 
+- Python
+- Dictionary file
+
+**Effort**: 30 minutes
+
 ### To get context for analysis:
 1. Save the words, the [0] item in each line of the CSV or the first column of the Dictionary file, as a file.
 
@@ -376,28 +414,22 @@ if __name__ == "__main__":
 
 > Script created by Gemini, Google AI. Tested in this project.
 
-# Create the Dictionary File
-With three small samples of cybersecurity documentation from different organizations, the Python script gave us 4755 unique words. Your sample will be much larger. Your goal is to create a cybersecurity dictionary of approximately 1,000 words. This does not include product names or company-specific words.
+# Getting Started with Linguistic Analysis for the Dictionary
+The first words that you set up in your dictionary will be the easiest and will have the most impact.
 
-**Prerequisites**: Ouptut file returned by word_counter.py.
+**Prerequisites**: Have the dictionary file in a spreadsheet. Make sure it is sorted for COUNT.
 
-**Effort**: 10 minutes.
+**Effort**: This will require less than an hour.
 
-### To create the dictionary file:
+### To work through the most used words in your dictionary:
 
-1. Import the output file to a spreadsheet. 
-- We will use Google Sheets. You can use Microsoft Excel or your choice of spreadsheet or database application.
-- Our Python script uses a pipe ( | ) as a delimiter between the word and its frequency of use. When you import the file, set the pipe as the delimiter.
+1. In the word with the highest count, set the Part of Speech (PoS).
+> Typical results for the most used words are the names of your organization or product. ASD-STE calls these technical names. Set the PoS of the technical names in the top results as **Name**. This lets you filter for proper nouns, which change more often than regular nouns. For example, the company name will change if your organization delivers a white label product.
 
-2. Set the column headers.
-- If you know that you will use a specific AI-driven tool, such as writer.com or jasper.ai, change the dictionary headers and values to work with the acquired tool.
+2. Enter the PoS for the other most common words, such as `the that this from`. When you get to a word that may be used in multiple parts of speech and is not a common word for all English content, skip it for now.
 
-- If you do not have a checker tool yet, change row 1 to these headers: Word, Count, Part of Speech, Definition, Good Example, Bad Example, Allowed?, Audience, Alt1, Alt2.
+3. In the **Allowed** column, enter `T` (for true) or `F` (for false).
+> Most of these first words will be allowed.
 
-- If there are rows between the header row and the first word, delete them.
+4. In the **Audience** column, enter all or select a persona from the list, if you are sure this word will be allowed only for this persona.
 
-3. In a separate tab, enter your audience personas in one column. Make sure `all` is in this list.
-
-4. In the main tab, Audience column, set data validation to select the persona from the list.
-
-The script sorted the output by highest frequency to lowest. Start with the words most used. These will be the easiest.
