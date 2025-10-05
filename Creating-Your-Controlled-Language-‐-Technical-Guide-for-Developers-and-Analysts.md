@@ -586,9 +586,9 @@ This word is an excellent example. It is used in different parts of speech with 
 1. Search for _type_ in the sample.
     
 2. Look at the results with context. If it is not clear which PoS is mostly used, create a row in the dictionary for each PoS. We found that it was most often used as a noun or technical name, but there were sentences with _type_ used as a verb.
-    | `type yes when` | verb |
-    | `Set the IPv4 Configuration Type to Static IPv4` | Name |
-    | `corresponds to the desired typeof instance` | noun | 
+    - verb: _type yes when_
+    - technical name: _set the IPv4 Configuration Type_
+    - noun: _the desired type of instance_
    
 3. Add a row for _type_ as a verb and set it to not allowed.
     
@@ -626,13 +626,21 @@ This word is an excellent example. It is used in different parts of speech with 
 6. We look through the uses of _type_ to mean a general group of people or things having common characteristics. We can rewrite those.
     - Given the text:
          > Quote: supports various relationship types, and their usage depends on the entity types being linked
+
          This one sentence uses _type_ with two definitions. The first can be removed. The second fits the allowed definition.
+
          > Controlled version: supports various relationships, and their usage requires linked entity types
+  
     - Given the text:
         > Quote: there are two types of admins: Org Admins and Site Admins
+
         The use of _type_ is not required. If the SME does not like _level_, we can change it to a different word (_set_, _permissions_). Also note that we remove _two_. It is always best to not enumerate features, to make sure you do not create a conflict in the text when a new feature is added.
+
         > Controlled version: there are different admin levels: Org Admins and Site Admins
+
     - Given the text:
         > Quote: the type of storage used by Product can have an impact
+
         The full text discussed SSD devices and feed caching technology. We guess that "type" meant hardware and configuration.
+
         > Controlled version: The storage you use can have an impact.` OR `your storage hardware and algorithm can impact Product` OR `storage hardware can impact Product
