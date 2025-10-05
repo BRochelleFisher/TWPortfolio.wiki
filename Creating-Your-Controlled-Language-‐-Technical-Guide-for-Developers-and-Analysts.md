@@ -513,3 +513,126 @@ You will analyze how your dictionary words are used in your sample.
     
 6.  If not allowed, make sure the words you set as alternatives are allowed and configured in the dictionary for PoS and definition, with examples.
    
+
+## Examples of Word Analysis
+
+Let's start with _organizational_.
+
+### To set _organizational_ as a word in our CL:
+
+1. Open the file with all your textual content. (We named this file `sampleAgg.txt`.)
+    
+2. Search for _organizational_.    
+    We found this sentence (owned by one of the organizations from which we used samples):
+    > Quote: Produce intelligence that will be embedded into organizational workflows and would serve decision-makers.
+    
+3. Analyzing the use of _organizational_, we see ambiguity. Does the author mean that the workflows are organized? That they are for the organization? That there are different workflows for different groups in the hierarchy? If we remove the word, it does not change the meaning, as far as we can see. We decide that this word is not allowed. If we had access to the SME, we would discuss their meaning and find alternatives. 
+    > Suggestion: You have access to your SMEs. Set your CL words as best as you can. Then, discuss multiple words with similar issues. Edit your CL for alternative words and other decisions.
+
+The next task is to analyze the top words that are not obviously allowed or not allowed. Sort the dictionary by Count. Our next word to work through is _event_.
+
+### Analyzing _event_:
+
+1. Search for _event_ in the sample content or context file. Our sample has 1417 results, for _event_ and _events_.
+    
+2. Read the results. Make the definition draft. For example: "a security incident detected on the secured network"
+    
+3. Fix the definition as you read more result lines. For example, the fifth result is for a procedure to create an event in the security application. We learn that an event always includes threat intelligence data and usage. We update the definition to: "object that contains a cybersecurity incident, report, or finding, with attributes, identifiers, and other data for analysis, prevention, and mitigation"
+    We see that _event_ is used with other definitions.
+    - A system or user action - This is a technical name for a specific product. For our general cybersecurity dictionary, it does not fit. We can communicate actions in errors and logs with their names, without the use of _event_.
+    - A phrase: "in the event this happens" - This is a verbose phrase to mean _if_.
+    - CLI or API commands and pathnames - Our checker tool must ignore code, filenames, and pathnames. This is an advantage of an XML technical writing tool. We can use elements that set content by type: <code>, <codeblock>, <filename>, <pathname>, and similar. We can then set the checker tool to ignore text in these elements. We add a rule to our style guide to use these elements.
+
+4. Sort the dictionary by **Word**, to configure all similar words (plural with singular, commands, and so on).
+    
+5. In _event_, we enter the definition, good example, and bad example. In _events_, enter: `plural of event`.
+    
+6. A non-AI checker tool (and even some AI tools) cannot see the difference in meanings in the use of _event_ with our specific definition or the use of the non-allowed definition. In **Rule**, enter: `Do not use to mean action of a user or server`.     
+    Our checker tool will show rules to help writers be consistent.
+    
+7. For the words that start with _event_ and are obviously commands or pathnames, set the PoS to `command` and Allowed to `T`.
+    
+8. Add a row for the NOT allowed phrase `in the event` and make sure _if_ is allowed.
+    
+
+> In this table, we don't show Audience (`all` for each row) or Allowed? (`T` for each row)
+
+**Dictionary Rows for _event_**
+  
+| Word | Definition | PoS | Rule / ALT1 |
+| --- | --- | --- | --- |
+| event | object that contains a cybersecurity incident, report, or finding, with attributes, identifiers, and other data for analysis, prevention, and mitigation | noun | Do not use to mean action of a user or server |
+| events | plural of EVENT | noun | Do not use to mean action of a user or server |
+| eventblocklists |     | command |     |
+| eventgraph |     | command |     |
+| eventid |     | command |     |
+| eventinfo |     | command |     |
+| eventreports |     | command |     |
+| eventtag |     | command |     | 
+ 
+
+**Dictionary Rows to Replace _in the event_**
+     
+| Word | Count | Definition | PoS | Allowed? | Rule / ALT1 |
+| --- | --- | --- | --- | --- | --- |
+| in the event | 172 |     | phrase | F   | IF  |
+| if  | added | introduces condition | conjunction | T   | Separate the condition from the action or result with a comma |
+
+
+### Analyzing _type_:
+
+This word is an excellent example. It is used in different parts of speech with different definitions in writing and native speaking. To control our written language, we must restrict this word to one PoS and one definition. Or we can decide to set it to not allowed, to be replaced with specific words.
+
+1. Search for _type_ in the sample.
+    
+2. Look at the results with context. If it is not clear which PoS is mostly used, create a row in the dictionary for each PoS. We found that it was most often used as a noun or technical name, but there were sentences with _type_ used as a verb.
+    | `type yes when` | verb |
+    | `Set the IPv4 Configuration Type to Static IPv4` | Name |
+    | `corresponds to the desired typeof instance` | noun | 
+   
+3. Add a row for _type_ as a verb and set it to not allowed.
+    
+    **Dictionary Rows for _type_ as a verb**
+                 
+    | Word | Count | Definition | PoS | Good Example | Bad Example | Allowed? | Audience | Rule | ALT1 |
+    | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+    | type | added | 1) to categorize; 2) to enter input with a keyboard | verb | enter yes | type yes | F   | all | Do not use as a verb | ENTER |
+       
+    
+3.  Make sure _enter_ is allowed.
+    
+    **Dictionary Rows for _enter_**
+    
+           
+    | Word | Count | Definition | PoS | Good Example | Bad Example | Allowed? | Audience |
+    | --- | --- | --- | --- | --- | --- | --- | --- |
+    | enter | added | to input values | verb | enter yes |     | T   | all |
+    
+      
+    
+4.  We see that there are many uses of _type_ in the GUI and CLI. We could try to make it a technical name for user interface (UX) creators. The word _type_ would be allowed in micro-copy and coding but not in technical writing. We would add a row for the UX persona in _Audience_ that would be `Allowed` for _type_ as a `Name`. We would add another row for the other audiences that make use of _type_ as a noun, set to `Allowed` = `False`. But we see in the results that _type_ is used in text that cannot easily be rewritten. We must allow it for everyone, but only with the required definition, as an object in the product.
+    
+    **Dictionary Rows for _type_ as a noun**
+    
+            
+    | Word | Count | Definition | PoS | Good Example | Bad Example | Allowed? | Audience | Rule |
+    | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+    | type | added | product group of objects with common characteristics | Name | some attribute types require associated events | some types of attributes are more complex | T   | all | Do not use as general "kind"; use only as a category specific to the product |
+    
+      
+    
+5.  Make sure the style guide rule that all text on the interface (GUI, API, or CLI) must be wrapped in an element, such as <code>, <codeblock>, <guilabel>. We can then set the checker tool to ignore text in these elements. If your checker tool shows the rules, it will not show this rule for interface labels, where it would cause user fatigue and be ignored when it is necessary.
+    
+6. We look through the uses of _type_ to mean a general group of people or things having common characteristics. We can rewrite those.
+    - Given the text:
+         > Quote: supports various relationship types, and their usage depends on the entity types being linked
+         This one sentence uses _type_ with two definitions. The first can be removed. The second fits the allowed definition.
+         > Controlled version: supports various relationships, and their usage requires linked entity types
+    - Given the text:
+        > Quote: there are two types of admins: Org Admins and Site Admins
+        The use of _type_ is not required. If the SME does not like _level_, we can change it to a different word (_set_, _permissions_). Also note that we remove _two_. It is always best to not enumerate features, to make sure you do not create a conflict in the text when a new feature is added.
+        > Controlled version: there are different admin levels: Org Admins and Site Admins
+    - Given the text:
+        > Quote: the type of storage used by Product can have an impact
+        The full text discussed SSD devices and feed caching technology. We guess that "type" meant hardware and configuration.
+        > Controlled version: The storage you use can have an impact.` OR `your storage hardware and algorithm can impact Product` OR `storage hardware can impact Product
