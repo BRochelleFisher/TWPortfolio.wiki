@@ -491,15 +491,13 @@ You will analyze how your dictionary words are used in your sample.
     - If you do not have that file and do not want to create it:
         a.  Open your aggregated sample document that you used as input for the Python script.
         b.  Search for the word to analyze. 
-        > To get all the results in a list, each result with context, we like to use Notepad++.
+        To get all the results in a list, each result with context, we like to use Notepad++.
         
 2. From the context, see if the word is used in more than one part of speech. 
-    > If it is, and it is not obvious which is the most common, count the instances of each PoS. We usually import the results to a spreadsheet and then use COUNTIF, filter, or a pivot table.
+    If it is, and it is not obvious which is the most common, count the instances of each PoS. We usually import the results to a spreadsheet and then use COUNTIF, filter, or a pivot table.
     
 3. See if the word, in the allowed PoS, is used with more than one definition.
-    > If it is, note the definitions. Use counts, industry standards, and internet searches to get the best definition. Get the ASD-STE 100 document and see what their dictionary says about the word. NGRAM is also a good tool.
-    
-    ![](../../images/ngram.png)
+    If it is, note the definitions. Use counts, industry standards, and internet searches to get the best definition. Get the ASD-STE 100 document and see what their dictionary says about the word. [NGRAM](https://books.google.com/ngrams/graph?content=style+guide%2Cstyleguide&year_start=2010&year_end=2022&corpus=en&smoothing=3&case_insensitive=false) is also a good tool.
     
 4.  See if the draft definition works in a large random sample, or in all uses. If you decide to make the word not allowed, see if the chosen alternate word or syntax works.
     
@@ -507,18 +505,11 @@ You will analyze how your dictionary words are used in your sample.
     
     For example, your documentation uses the past participles (past tense verb that functions as an adjective) _protected_ and _secured_ to mean the same thing. When you define them, the definition is `endpoint on which Product services run or network on which Product services run on all endpoints`. You decide that works for _protected_, but when you get to _secured_, you change the definition to be: `endpoint on which remediation ran to solve security vulnerability or exploit`. With these specific definitions, you can use both words, each with more meaning for the user.
     
-    You may find that two or more words are used for the same definition and PoS, and you can restrict your dictionary to only one. This will make it easier for users to read and to follow the instructions. For example, if you use _configure_ to mean _enter_, you could confuse your users when the docs say, `configure the IP address`. What is there to configure? Is it not enough to simply enter the IP address? Can you remove _configure_ and use _create_, _enter_, and other more specific words for the action?
+    You may find that two or more words are used for the same definition and PoS, and you can restrict your dictionary to only one. This will make it easier for users to read and follow the instructions. For example, if you use _configure_ to mean _enter_, you could confuse your users when the docs say, "configure the IP address". What is there to configure? Is it not enough to simply enter the IP address? Can you remove _configure_ and use _create_, _enter_, or other more specific words for the action?
     
 5.  Update the rules, definition, and PoS. Enter good and bad examples.
     
     Best practice: You do not need a bad example for allowed words. It is best to use it for words that are not allowed. See ASD-STE 100 for examples.
     
 6.  If not allowed, make sure the words you set as alternatives are allowed and configured in the dictionary for PoS and definition, with examples.
-    
-
-- - -
-
-|     |     |     |
-| --- | --- | --- |
-| [Prev](ar07s02.html) |     | [Next](ar08s02.html) |
-| Examples of the First Words | [Home](index.html) | Examples of Word Analysis |
+   
